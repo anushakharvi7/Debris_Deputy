@@ -1,0 +1,1 @@
+async function load(){const s=await fetch('/api/status').then(r=>r.json());document.getElementById('engine').textContent=`Camera: ${s.camera_started?'connected':'starting'} | State: ${s.state} | Event confidence: ${Number(s.event_confidence).toFixed(2)} ${s.error?'| '+s.error:''}`;}load();setInterval(load,1000);

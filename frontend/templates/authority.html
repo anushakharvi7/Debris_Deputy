@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Municipal Authority - Debris Deputy</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<nav>
+    <b>DEBRIS <span>DEPUTY</span></b>
+
+    <a href="/">Dashboard</a>
+    <a href="/live">Live Camera</a>
+    <a href="/records">Records</a>
+    <a href="/notifications">Notifications</a>
+    <a href="/authority">Municipal Authority</a>
+    <a href="/settings">Settings</a>
+</nav>
+
+<main>
+
+    <div class="pagehead">
+        <p class="eyebrow">CIVIC MANAGEMENT</p>
+        <h1>Municipal Authority</h1>
+        <p style="color:#aaa;">
+            Register and view municipal authority accounts connected
+            to the Debris Deputy system.
+        </p>
+    </div>
+
+
+    <section class="panel">
+
+        <h2>Register Municipal Authority</h2>
+
+        <form id="authority-form">
+
+            <label>
+                Authority name
+                <input
+                    id="authority_name"
+                    type="text"
+                    placeholder="Municipal Corporation"
+                    required
+                >
+            </label>
+
+            <label>
+                Officer name
+                <input
+                    id="officer_name"
+                    type="text"
+                    placeholder="Officer name"
+                    required
+                >
+            </label>
+
+            <label>
+                Email
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="officer@example.com"
+                    required
+                >
+            </label>
+
+            <label>
+                Phone
+                <input
+                    id="phone"
+                    type="text"
+                    placeholder="Phone number"
+                    required
+                >
+            </label>
+
+            <label>
+                Municipality
+                <input
+                    id="municipality"
+                    type="text"
+                    placeholder="Municipality"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    required
+                >
+            </label>
+
+            <button type="submit" class="btn">
+                Register Authority
+            </button>
+
+        </form>
+
+        <p id="authority-message"></p>
+
+    </section>
+
+
+    <section class="panel">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;">
+            <div>
+                <h2>Registered Municipal Accounts</h2>
+                <p style="color:#aaa;">
+                    Accounts currently stored in MongoDB.
+                </p>
+            </div>
+
+            <button onclick="loadAuthorities()">
+                Refresh
+            </button>
+        </div>
+
+        <div id="authority-list">
+            Loading accounts...
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/static/js/authority.js"></script>
+
+</body>
+</html>

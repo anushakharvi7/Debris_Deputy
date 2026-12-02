@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Notifications - Debris Deputy</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<nav>
+    <b>DEBRIS <span>DEPUTY</span></b>
+
+    <a href="/">Dashboard</a>
+    <a href="/live">Live Camera</a>
+    <a href="/records">Records</a>
+    <a href="/notifications">Notifications</a>
+    <a href="/authority">Municipal Authority</a>
+    <a href="/settings">Settings</a>
+</nav>
+
+<main>
+
+    <div class="pagehead">
+        <p class="eyebrow">INCIDENT ALERTS</p>
+        <h1>Notifications</h1>
+        <p style="color:#aaa;">
+            Real-time disposal notifications and their current response status.
+        </p>
+    </div>
+
+    <div id="notification-status" class="panel">
+        Loading notifications...
+    </div>
+
+    <div id="notifications"></div>
+
+</main>
+
+<script src="/static/js/notifications.js"></script>
+
+</body>
+</html>

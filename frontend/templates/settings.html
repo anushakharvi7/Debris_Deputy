@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings | Debris Deputy</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<nav>
+    <b>DEBRIS <span>DEPUTY</span></b>
+
+    <a href="/">Dashboard</a>
+<a href="/live">Live Camera</a>
+<a href="/records">Records</a>
+<a href="/notifications">Notifications</a>
+<a href="/authority">Municipal Authority</a>
+<a href="/settings">Settings</a>
+</nav>
+
+<main>
+
+    <div class="pagehead">
+        <p class="eyebrow">SYSTEM CONFIGURATION</p>
+        <h1>Settings</h1>
+        <p class="page-description">
+            Configure surveillance and notification preferences.
+        </p>
+    </div>
+
+    <section class="settings-grid">
+
+        <div class="panel">
+
+            <p class="eyebrow">SURVEILLANCE</p>
+
+            <h2>Camera Configuration</h2>
+
+            <div class="setting-row">
+                <span>Camera ID</span>
+                <strong id="cameraId">-</strong>
+            </div>
+
+            <label>
+                Area name
+
+                <input
+                    id="area"
+                    type="text"
+                    placeholder="Area 1"
+                >
+            </label>
+
+        </div>
+
+
+        <div class="panel">
+
+            <p class="eyebrow">NOTIFICATIONS</p>
+
+            <h2>Do Not Disturb</h2>
+
+            <label class="toggle-row">
+
+                <span>
+                    Enable DND
+                </span>
+
+                <input
+                    id="dndenabled"
+                    type="checkbox"
+                >
+
+            </label>
+
+            <label>
+                DND start
+
+                <input
+                    id="dndstart"
+                    type="time"
+                >
+            </label>
+
+            <label>
+                DND end
+
+                <input
+                    id="dndend"
+                    type="time"
+                >
+            </label>
+
+            <p class="help-text">
+                When DND is enabled, notification delivery can be
+                suppressed during the configured period while incident
+                recording continues.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="panel settings-actions">
+
+        <button
+            class="btn"
+            onclick="save()"
+        >
+            Save settings
+        </button>
+
+        <p id="msg"></p>
+
+    </section>
+
+</main>
+
+<script src="/static/js/settings.js"></script>
+
+</body>
+</html>

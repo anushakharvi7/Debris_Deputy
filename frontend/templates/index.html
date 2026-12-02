@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Debris Deputy</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        /* =====================================================
+           DASHBOARD-ONLY LAYOUT
+           ===================================================== */
+
+        .dashboard-intro {
+            margin-bottom: 32px;
+        }
+
+        .dashboard-intro .live-button {
+            display: inline-block;
+            margin-top: 22px;
+        }
+
+        .dashboard-system {
+            margin-top: 32px;
+            margin-bottom: 28px;
+        }
+
+        .dashboard-system h2 {
+            margin: 10px 0 14px;
+        }
+
+        .dashboard-system .system-state {
+            display: block;
+            margin-top: 8px;
+            color: var(--orange-light);
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .dashboard-system .system-description {
+            margin-top: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <b>DEBRIS <span>DEPUTY</span></b>
+
+    <a href="/">Dashboard</a>
+    <a href="/live">Live Camera</a>
+    <a href="/records">Records</a>
+    <a href="/notifications">Notifications</a>
+    <a href="/authority">Municipal Authority</a>
+    <a href="/settings">Settings</a>
+</nav>
+
+
+<main>
+
+    <!-- =====================================================
+         DASHBOARD INTRO
+         ===================================================== -->
+
+    <section class="panel dashboard-intro">
+
+        <p class="eyebrow">AI-POWERED SURVEILLANCE</p>
+
+        <h1>Detect. Track. Respond.</h1>
+
+        <p style="color:#aaa; max-width:760px;">
+            Real-time computer vision for identifying suspected waste
+            disposal events and maintaining their incident state in MongoDB.
+        </p>
+
+        <a href="/live" class="btn live-button">
+            Open Live Camera
+        </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         SYSTEM STATUS
+         ===================================================== -->
+
+    <section class="panel dashboard-system">
+
+        <p class="eyebrow">SYSTEM STATUS</p>
+
+        <h2>
+            <span class="status-badge status-confirmed">
+                ONLINE
+            </span>
+        </h2>
+
+        <span class="system-state">
+            DISPOSAL_CONFIRMED
+        </span>
+
+        <p class="system-description">
+            YOLO object detection and ByteTrack tracking continuously
+            analyze the camera feed.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         INCIDENT STATISTICS
+         ===================================================== -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total incidents</h3>
+            <div class="value" id="total-incidents">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <div class="value" id="pending-incidents">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Confirmed</h3>
+            <div class="value" id="confirmed-incidents">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Cleaned</h3>
+            <div class="value" id="cleaned-incidents">0</div>
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+async function loadDashboardStats() {
+    try {
+        const response = await fetch("/api/stats");
+
+        if (!response.ok) {
+            throw new Error("Failed to load statistics");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("total-incidents").textContent =
+            data.total ?? 0;
+
+        document.getElementById("pending-incidents").textContent =
+            data.pending ?? 0;
+
+        document.getElementById("confirmed-incidents").textContent =
+            data.confirmed ?? 0;
+
+        document.getElementById("cleaned-incidents").textContent =
+            data.cleaned ?? 0;
+
+    } catch (error) {
+        console.error("Dashboard statistics error:", error);
+    }
+}
+
+loadDashboardStats();
+
+setInterval(loadDashboardStats, 5000);
+</script>
+
+</body>
+</html>

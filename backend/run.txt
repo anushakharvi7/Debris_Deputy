@@ -1,0 +1,27 @@
+🟢 Terminal 1
+& "D:\FINAL_MAJOR_PROJECT_COMPLETE\DEPUTY_Debris\.venv\Scripts\Activate.ps1"
+python run.py
+
+🟢 Terminal 2
+cloudflared tunnel --url http://127.0.0.1:5000
+
+
+🟢 Terminal 3
+python -c "from backend.telegram import _telegram_url; import requests; url='PASTE-NEW-CLOUDFLARE-URL-HERE/api/telegram/webhook'; r=requests.get(_telegram_url('setWebhook'), params={'url':url}); print(r.json())"
+
+Then verify:
+python -c "from backend.telegram import _telegram_url; import requests; print(requests.get(_telegram_url('getWebhookInfo')).json())"
+
+
+
+
+
+
+
+
+
+---------------------------test--------------------------
+
+python -c "from backend.telegram import _telegram_url; import requests; url='https://prep-admissions-inns-milwaukee.trycloudflare.com/api/telegram/webhook'; r=requests.get(_telegram_url('setWebhook'), params={'url':url}); print(r.json())"
+
+https://developers.cloudflare.com/cloudflare-one/connections/connect-apps

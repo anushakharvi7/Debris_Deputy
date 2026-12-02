@@ -1,0 +1,13 @@
+torch
+torchvision
+torchaudio
+ultralytics
+opencv-python
+flask
+flask-cors
+pymongo
+python-dotenv
+requests
+Pillow
+imagehash
+APScheduler
